@@ -1,0 +1,19 @@
+% 1. Define the Motor Model (The Abstraction)
+% Speed = 1.5 / (0.5s + 1) * Voltage
+num = 1.5;       % Gain: How much speed you get per volt
+den = [0.5 1];   % Time Constant: How sluggish the motor is
+motor = tf(num, den);
+ 
+% 2. Define Input Voltage
+V = 5; % Apply 5 Volts
+ 
+% 3. Simulate and Plot the result
+[speed, time] = step(V * motor); 
+ 
+plot(time, speed, 'r', 'LineWidth', 2);
+grid on;
+xlabel('Time (seconds)');
+ylabel('Speed (rad/s)');
+title('Motor Response to 5V Step Input');
+
+
